@@ -1,0 +1,38 @@
+# Universal Package Manager specification (prototype)
+# Supports: exe/msi (wrapped), deb/rpm, apk, appimage
+apiVersion: v1
+name: wsos-pkgmgr
+storage:
+  repo_type: hybrid
+  signed_packages_only: true
+  rollback_enabled: true
+formats:
+  - id: deb
+    handler: apt-wrapper
+    sandbox_profile: container
+  - id: rpm
+    handler: dnf-wrapper
+    sandbox_profile: container
+  - id: apk
+    handler: android-wrapper
+    sandbox_profile: container
+  - id: exe
+    handler: wine-wrapper
+    sandbox_profile: playzone
+  - id: appimage
+    handler: appimage-runner
+    sandbox_profile: container
+sandbox_profiles:
+  container:
+    engine: playzone
+    default_limits:
+      cpu: 50%
+      memory_mb: 1024
+  playzone:
+    engine: playzone
+    default_limits:
+      cpu: 80%
+      memory_mb: 4096
+signing:
+  required: true
+  algo: hybrid-pq  # hybrid classical + post-quantum signature

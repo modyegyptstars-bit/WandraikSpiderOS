@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "policy_name": "default-restricted",
+  "resources": {
+    "cpu": { "quota": "50%", "shares": 1024 },
+    "memory": { "limit_mb": 1024 },
+    "gpu": { "allow": false },
+    "devices": [
+      { "name": "audio", "access": "mediated" },
+      { "name": "network", "access": "virtualized" },
+      { "name": "usb", "access": "deny" }
+    ]
+  },
+  "capabilities": {
+    "filesystem": { "type": "overlay", "whitelist": ["/home/user/Downloads"] },
+    "sandbox": true,
+    "snapshot": { "enabled": true, "max_snapshots": 8 }
+  },
+  "security": {
+    "seccomp_profile": "minimal",
+    "allow_setns": false,
+    "signed_image_required": true
+  }
+}

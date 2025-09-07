@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# iso/init - extracted copy of the live init used inside the squashfs (for inspection)
+# (This copy is identical to the init placed into the squashfs by the builder.)
+set -euo pipefail
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin:/opt/wandraikspider/scripts
+
+printf "\n[init] WandraikSpiderOS live init starting...\n"
+mount -t proc none /proc 2>/dev/null || true
+mount -t sysfs none /sys 2>/dev/null || true
+mount -t devtmpfs none /dev 2>/dev/null || true
+mkdir -p /run /tmp
+mount -t tmpfs tmpfs /run 2>/dev/null || true
+mount -t tmpfs tmpfs /tmp 2>/dev/null || true
+
+if command -v python3 >/dev/null 2>&1; then
+  echo "[init] Starting prototype services (background)..."
+  (cd /opt/wandraikspider/arachnid && python3 assistant_stub.py >/dev/null 2>&1 &)
+  (cd /opt/wandraikspider/userspace && python3 spidersound_engine.py >/dev/null 2>&1 &)
+else
+  echo "[init] python3 not found in this boot environment. Services will not be started."
+fi
+
+if command -v /bin/sh >/dev/null 2>&1; then
+  echo "[init] starting shell. Press Ctrl-D to exit."
+  exec /bin/sh
+else
+  while true; do sleep 3600; done
+fi
