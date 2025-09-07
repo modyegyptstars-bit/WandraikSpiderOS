@@ -1,5 +1,4 @@
-```markdown
-# WandraikSpiderOS 2025 (Deluxe) — Starter Repository
+# WandraikSpiderOS 2025 (Deluxe)
 
 This repository is a high-level, multi-language skeleton that encodes core features and developer APIs for WandraikSpiderOS (Deluxe). It is intended as a starting point for engineering teams to build the microkernel-hybrid, SpiderSound audio stack, PlayZone container runtime, Arachnid assistant, CIFS VFS, and the universal package manager.
 
